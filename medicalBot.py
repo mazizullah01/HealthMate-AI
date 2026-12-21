@@ -11,6 +11,7 @@ from langchain_core.prompts import PromptTemplate
 
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
 DB_FAISS_PATH = "vectorstore/db_faiss"
+# Cache the vector store to avoid reloading it on every Streamlit rerun.
 @st.cache_resource
 def get_vectorstore():
     embedding_model = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
