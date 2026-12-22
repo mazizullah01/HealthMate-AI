@@ -18,6 +18,7 @@ def get_vectorstore():
     db = FAISS.load_local(DB_FAISS_PATH,embedding_model,allow_dangerous_deserialization=True)
     return db
 
+# Create a custom prompt using retrieved context and the user's question.
 def set_custom_prompt(custom_prompt_template):
     prompt = PromptTemplate(template=custom_prompt_template,input_variables=["context", "question"])
     return prompt
