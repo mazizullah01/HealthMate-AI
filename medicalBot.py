@@ -23,6 +23,7 @@ def set_custom_prompt(custom_prompt_template):
     prompt = PromptTemplate(template=custom_prompt_template,input_variables=["context", "question"])
     return prompt
 
+# Initialize and configure the Groq language model
 def load_llm(model_id):
     llm = ChatGroq(
         model=model_id,
