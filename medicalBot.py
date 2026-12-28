@@ -75,6 +75,7 @@ def main():
             chain_type_kwargs={'prompt': set_custom_prompt(CUSTOM_PROMPT_TEMPLATE)}
             )    
 
+            # Invoke the QA chain to generate a response from the retrieved context
             response=qa_chain.invoke({"query": prompt})
             result = response["result"]
             source_documents = response["source_documents"]
