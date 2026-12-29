@@ -79,6 +79,8 @@ def main():
             response=qa_chain.invoke({"query": prompt})
             result = response["result"]
             source_documents = response["source_documents"]
+            
+            # Combine the answer with source documents for display
             result_to_show = result +"\nSource Docs:\n"+str(source_documents)
             st.chat_message("assistant").markdown(result_to_show)
             st.session_state.messages.append({
