@@ -66,7 +66,8 @@ def main():
             vectorstore=get_vectorstore()
             if vectorstore is None:
                 st.error("Failed to load the vector store")
-
+            
+            # Configure the RetrievalQA chain with the LLM, custom prompt, and top 3 relevant documents
             qa_chain = RetrievalQA.from_chain_type(
             llm = load_llm(model_id=MODEL_ID),
             chain_type="stuff",
@@ -79,7 +80,7 @@ def main():
             response=qa_chain.invoke({"query": prompt})
             result = response["result"]
             source_documents = response["source_documents"]
-            
+
             # Combine the answer with source documents for display
             result_to_show = result +"\nSource Docs:\n"+str(source_documents)
             st.chat_message("assistant").markdown(result_to_show)
